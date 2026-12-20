@@ -1,7 +1,7 @@
 namespace verify_smt;
 
 import std;
-import .internal.core;
+import .internal.verify_smt_core;
 
 struct FormulaOut {
     ok:   bool      = false,
@@ -17,10 +17,10 @@ fn smt_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn emit_formula(op: const u8[:], lhs: const u8[:], rhs_const: i64) -> FormulaOut {
-    if !core::valid_ident(lhs) {
+    if !verify_smt_core::valid_ident(lhs) {
         return FormulaOut { ok: false, rc: 1, .. };
     }
-    if !core::valid_op(op) {
+    if !verify_smt_core::valid_op(op) {
         return FormulaOut { ok: false, rc: 2, .. };
     }
     var buf: u8[>..] = [];

@@ -1,4 +1,4 @@
-namespace core;
+namespace verify_smt_core;
 
 import std;
 

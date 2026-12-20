@@ -2,7 +2,7 @@
   "scope": "SMT-LIB2 线性约束公式生成器，校验标识符与关系算子（=/<=/</>=/>）并输出括号配平的 (assert (op lhs rhs)) 断言。",
   "domain": "算子集合、合法/非法变量名与常量边界共 32 组 SMT-LIB2 公式生成。",
   "mutant": [
-    "    if !core::valid_op(op) {",
+    "    if !verify_smt_core::valid_op(op) {",
     "    if op.len == 0 {"
   ]
 }
