@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `b7796e7fe035fa19f7c80b68e075333b5d12d43f`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `a520e3f3460a13205fbe59db841065cbeadc3a7a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为SMT-LIB2 线性约束公式生成器，校验标识符与关系算子（=/<=/</>=/>）并输出括号配平的 (assert (op lhs rhs)) 断言。
 - [独立判据及枚举](model.k) 生成 24 个观察值，期望为真的有 6 个，为假的有 18 个。
 - 输入边界为算子集合、合法/非法变量名与常量边界共 32 组 SMT-LIB2 公式生成。
-- 契约文件 SHA-256 为 `4e75f947a7003834351c0fedcd9a83b7cf6e192ebbc16dbf76ffd730188a6d46`。
+- 契约文件 SHA-256 为 `e65de35c9238148a887cd530cb6df29ac43b6e43703dd909ccaec0f5f28bb7bc`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `    if !core::valid_op(op) {` 改为 `    if op.len == 0 {` 后，第 18 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `    if !verify_smt_core::valid_op(op) {` 改为 `    if op.len == 0 {` 后，第 18 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 

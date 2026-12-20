@@ -1,6 +1,6 @@
 # k-verify-smt
 
-K0869 · 符号约束表达 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0869 · 符号约束表达 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SMT-LIB2 线性约束公式生成器，校验标识符与关系算子（=/<=/</>=/>）并输出括号配平的 (assert (op lhs rhs)) 断言。
 
@@ -11,7 +11,7 @@ SMT-LIB2 线性约束公式生成器，校验标识符与关系算子（=/<=/</>
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import verify_smt;`：
 
 ```sh
-k add kense-labs/k-verify-smt --version "^0.1.0"
+k add kense-labs/k-verify-smt --version "^0.1.1"
 k lock
 k audit
 ```
