@@ -10,5 +10,8 @@ fn main() {
     let bad = verify_smt::emit_formula("!=", "x", 0);
     assert(!bad.ok && bad.rc == 2);
     assert(verify_smt::smt_diagnostic(bad.rc) == "unsupported_smt_operator");
+    assert(verify_smt::smt_diagnostic(99) == "unknown_error");
+    let e1 = verify_smt::emit_formula("<=", "", 0);
+    assert(!e1.ok && e1.rc == 1);
     print("E2E OK");
 }
