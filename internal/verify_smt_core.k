@@ -2,7 +2,7 @@ namespace verify_smt_core;
 
 import std;
 
-fn valid_ident(s: const u8[:]) -> bool {
+inline fn valid_ident(s: const u8[:]) -> bool {
     if s.len == 0 || s.len > 24 { return false; }
     for i in 0..s.len {
         let b = s[i];
@@ -12,6 +12,6 @@ fn valid_ident(s: const u8[:]) -> bool {
     return true;
 }
 
-fn valid_op(op: const u8[:]) -> bool {
+inline fn valid_op(op: const u8[:]) -> bool {
     return op == "=" || op == "<=" || op == "<" || op == ">=" || op == ">";
 }
